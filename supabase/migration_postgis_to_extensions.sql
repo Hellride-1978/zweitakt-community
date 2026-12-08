@@ -16,7 +16,17 @@
 --    • Abhängige Objekte außerhalb PostGIS:  nur Index profiles_geo_idx und
 --                                            Funktion find_users_nearby()
 --    • Schema "extensions" existiert (Owner postgres); search_path der Rolle
---      postgres enthält es bereits
+--      postgres enthält es bereits; USAGE für anon/authenticated vorhanden
+--    • "extensions" wird von PostgREST NICHT ausgeliefert (db_schema =
+--      public, graphql_public); db_extra_search_path = public, extensions
+--    • PostGIS-Owner supabase_admin; postgis steht in
+--      supautils.privileged_extensions, postgres ist Mitglied von
+--      supabase_privileged_role → CREATE/DROP EXTENSION als postgres möglich
+--    • default_version = installierte Version (3.3.7) → identische Version
+--    • spatial_ref_sys: 8500 Zeilen = Standardbestand, keine eigenen SRIDs
+--      (900913 gehört zum PostGIS-Lieferumfang)
+--    • Keine BEGIN-ATOMIC-Funktionen, Trigger oder Constraints mit PostGIS
+--    • App-Code nutzt PostGIS nur über die RPC find_users_nearby
 --
 --  VOR DEM AUSFÜHREN
 --    1. Backup ziehen (Dashboard → Database → Backups).
@@ -26,6 +36,11 @@
 --
 --  VERHALTEN
 --    • Alles in einer Transaktion: bei jedem Fehler wird nichts geändert.
+--    • lock_timeout 5s: DROP INDEX braucht einen exklusiven Lock auf profiles
+--      (PresenceUpdater schreibt dort laufend last_seen). Statt in der
+--      Lock-Warteschlange zu hängen und alle Zugriffe auf profiles zu
+--      blockieren, bricht die Migration ab → einfach erneut ausführen.
+--    • Bis zum COMMIT sind Schreibzugriffe auf profiles blockiert (Sekunden).
 --    • DROP EXTENSION läuft bewusst OHNE CASCADE. Hängt unerwartet noch etwas
 --      daran, bricht die Migration ab, statt es still mitzulöschen.
 --    • Fehlermeldung "permission denied" beim DROP/CREATE EXTENSION:
@@ -41,6 +56,7 @@ BEGIN;
 
 -- Für diese Transaktion: PostGIS-Funktionen/-Typen sollen aus "extensions" aufgelöst werden
 SET LOCAL search_path = public, extensions;
+SET LOCAL lock_timeout = '5s';
 
 -- 0. Schutz: nur ausführen, wenn PostGIS wirklich noch in public liegt
 DO $$
@@ -51,7 +67,7 @@ BEGIN
       JOIN pg_namespace n ON n.oid = e.extnamespace
      WHERE e.extname = 'postgis' AND n.nspname = 'public'
   ) THEN
-    RAISE EXCEPTION 'PostGIS liegt nicht im Schema public – Migration wird abgebrochen.';
+    RAISE EXCEPTION 'PostGIS liegt nicht (mehr) im Schema public – Migration nicht nötig, nichts geändert.';
   END IF;
 END $$;
 

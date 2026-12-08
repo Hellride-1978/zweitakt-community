@@ -41,8 +41,9 @@ CREATE POLICY "page_views_insert"
 -- ─────────────────────────────────────────────────────────────
 -- 3. Function Search Path – verhindert search_path-Injection
 -- ─────────────────────────────────────────────────────────────
+-- "extensions": PostGIS liegt seit migration_postgis_to_extensions.sql dort
 ALTER FUNCTION public.find_users_nearby(DOUBLE PRECISION, DOUBLE PRECISION, DOUBLE PRECISION)
-  SET search_path = public;
+  SET search_path = public, extensions;
 
 ALTER FUNCTION public.update_updated_at_column()
   SET search_path = public;

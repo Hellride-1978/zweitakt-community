@@ -1,7 +1,9 @@
 -- Geodaten für Umkreissuche in profiles
 
--- PostGIS aktivieren (auf Supabase meist schon aktiv)
-CREATE EXTENSION IF NOT EXISTS postgis;
+-- PostGIS aktivieren – im Schema "extensions", NICHT in public
+-- (sonst Supabase-Warnung rls_disabled_in_public für spatial_ref_sys,
+--  siehe migration_postgis_to_extensions.sql)
+CREATE EXTENSION IF NOT EXISTS postgis WITH SCHEMA extensions;
 
 -- Felder zur profiles-Tabelle hinzufügen
 ALTER TABLE profiles
@@ -42,6 +44,7 @@ RETURNS TABLE (
 LANGUAGE sql
 STABLE
 SECURITY DEFINER
+SET search_path = public, extensions
 AS $$
   SELECT
     p.id,
