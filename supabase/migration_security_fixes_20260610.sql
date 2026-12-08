@@ -3,6 +3,8 @@
 -- Supabase Security Advisor: RLS / Functions / Storage
 -- ============================================================
 
+BEGIN;
+
 
 -- ─────────────────────────────────────────────────────────────
 -- 1. RLS feedbacks – WITH CHECK (true) durch echte Bedingung ersetzen
@@ -11,7 +13,7 @@ DROP POLICY IF EXISTS "feedbacks_insert_anon_auth" ON feedbacks;
 DROP POLICY IF EXISTS "feedbacks_insert_any"        ON feedbacks;
 DROP POLICY IF EXISTS "feedbacks_insert"            ON feedbacks;
 
-CREATE OR REPLACE POLICY "feedbacks_insert"
+CREATE POLICY "feedbacks_insert"
   ON feedbacks FOR INSERT
   TO anon, authenticated
   WITH CHECK (
@@ -25,8 +27,9 @@ CREATE OR REPLACE POLICY "feedbacks_insert"
 -- ─────────────────────────────────────────────────────────────
 DROP POLICY IF EXISTS "page_views_insert_anon_auth" ON page_views;
 DROP POLICY IF EXISTS "Anyone can insert page views" ON page_views;
+DROP POLICY IF EXISTS "page_views_insert"           ON page_views;
 
-CREATE OR REPLACE POLICY "page_views_insert"
+CREATE POLICY "page_views_insert"
   ON page_views FOR INSERT
   TO anon, authenticated
   WITH CHECK (
@@ -89,7 +92,7 @@ REVOKE EXECUTE ON FUNCTION public.handle_new_user() FROM authenticated;
 
 -- garage: breite Policy durch Owner-only ersetzen
 DROP POLICY IF EXISTS "garage_storage_select" ON storage.objects;
-CREATE OR REPLACE POLICY "garage_storage_select"
+CREATE POLICY "garage_storage_select"
   ON storage.objects FOR SELECT
   TO authenticated
   USING (
@@ -99,7 +102,7 @@ CREATE OR REPLACE POLICY "garage_storage_select"
 
 -- vehicles: breite Policy durch Owner-only ersetzen
 DROP POLICY IF EXISTS "vehicles_storage_select" ON storage.objects;
-CREATE OR REPLACE POLICY "vehicles_storage_select"
+CREATE POLICY "vehicles_storage_select"
   ON storage.objects FOR SELECT
   TO authenticated
   USING (
@@ -118,3 +121,5 @@ DROP POLICY IF EXISTS "newsletter_images_select" ON storage.objects;
 
 -- avatars: "Avatare sind öffentlich lesbar" (SELECT, public) → manuell im Dashboard gelöscht
 -- clubs: hatte keine SELECT Policy → kein Fix nötig
+
+COMMIT;
