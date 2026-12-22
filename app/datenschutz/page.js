@@ -13,7 +13,7 @@ export default function DatenschutzPage() {
           <div>
             <div className="zd-mono accent">Rechtliches</div>
             <h1 className="zd-h1" style={{ marginTop: 6 }}>Datenschutz.</h1>
-            <p style={{ fontFamily: 'var(--mono)', fontSize: '10px', letterSpacing: '1.5px', textTransform: 'uppercase', color: 'var(--ink-muted)', marginTop: 8 }}>Stand: August 2026</p>
+            <p style={{ fontFamily: 'var(--mono)', fontSize: '10px', letterSpacing: '1.5px', textTransform: 'uppercase', color: 'var(--ink-muted)', marginTop: 8 }}>Stand: Dezember 2026</p>
           </div>
         </div>
         <div style={{ maxWidth: 780, margin: '0 auto' }}>
@@ -34,22 +34,25 @@ export default function DatenschutzPage() {
             <p style={{ fontFamily: 'var(--sans)', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-soft)' }}>
               Bei der Registrierung erheben wir folgende Daten:
             </p>
+            <p style={{ fontFamily: 'var(--sans)', fontSize: '14px', lineHeight: 1.7, color: 'var(--ink-soft)', background: 'color-mix(in oklab, var(--accent-3) 22%, var(--cream))', border: '1px solid var(--hairline)', borderRadius: '10px', padding: '12px 16px', marginTop: '8px' }}>
+              <strong>Hinweis:</strong> Seit September 2026 sind das Forum, Privat-Nachrichten, Kommentare, Likes, die Online-Status-Anzeige sowie die Newsletter-Neuanmeldung deaktiviert, um den laufenden Pflegeaufwand der Plattform zu reduzieren. In diesen Bereichen werden seitdem keine neuen Daten mehr erhoben. Bereits vorher gespeicherte Daten bleiben unverändert erhalten und werden nicht automatisch gelöscht — die betroffenen Punkte sind unten entsprechend gekennzeichnet.
+            </p>
             <ul style={{ fontFamily: 'var(--sans)', fontSize: '15px', lineHeight: 1.9, color: 'var(--ink-soft)', paddingLeft: '20px', marginTop: '8px' }}>
               <li>E-Mail-Adresse (für Login und Benachrichtigungen)</li>
               <li>Anzeigename und optionales Profilbild</li>
               <li>Vor- und Nachname – freiwillig, nur wenn du sie in den Profil-Einstellungen einträgst</li>
               <li>Freiwillig angegebene Informationen wie Wohnort, Fahrzeuge und Profiltext</li>
               <li>Teilnahme an Ausfahrten</li>
-              <li>Forum-Beiträge und Antworten («Die Anlaufstelle»)</li>
+              <li>Forum-Beiträge und Antworten («Die Anlaufstelle») – <strong>Feature seit September 2026 deaktiviert</strong>, bestehende Beiträge aus der aktiven Zeit bleiben gespeichert</li>
               <li>Postleitzahl (PLZ) und geografische Koordinaten (Breitengrad/Längengrad) – freiwillig, für die Anzeige auf der Schrauber-Karte</li>
-              <li>Kommentare auf Terminen und Fahrzeugen (Text, Zeitstempel, Zuordnung zum Profil)</li>
-              <li>Privat-Nachrichten (Inhalt, Zeitstempel, Sender/Empfänger – nur für die beteiligten Nutzer sichtbar)</li>
-              <li>Likes auf Terminen, Profilen und Fahrzeugen (Zuordnung zum Profil und zum Zielobjekt)</li>
-              <li>Letzter Aktivitätszeitpunkt (<code>last_seen</code>) – wird alle 5 Minuten automatisch aktualisiert solange du eingeloggt bist, für den Online-Status auf Profilkacheln</li>
-              <li>Benachrichtigungs-Einstellungen (z.&nbsp;B. ob du bei neuen Forum-Antworten per E-Mail benachrichtigt werden möchtest) – in deinem Profil gespeichert und jederzeit in den Einstellungen änderbar</li>
+              <li>Kommentare auf Terminen und Fahrzeugen (Text, Zeitstempel, Zuordnung zum Profil) – <strong>Feature seit September 2026 deaktiviert</strong></li>
+              <li>Privat-Nachrichten (Inhalt, Zeitstempel, Sender/Empfänger – nur für die beteiligten Nutzer sichtbar) – <strong>Feature seit September 2026 deaktiviert</strong></li>
+              <li>Likes auf Terminen, Profilen und Fahrzeugen (Zuordnung zum Profil und zum Zielobjekt) – <strong>Feature seit September 2026 deaktiviert</strong></li>
+              <li>Letzter Aktivitätszeitpunkt (<code>last_seen</code>) – <strong>Feature seit September 2026 deaktiviert</strong>, es findet keine automatische Aktualisierung mehr statt; der zuletzt gespeicherte Wert bleibt stehen</li>
+              <li>Benachrichtigungs-Einstellungen (z.&nbsp;B. ob du bei neuen Forum-Antworten per E-Mail benachrichtigt werden möchtest) – in deinem Profil gespeichert; betrifft das derzeit deaktivierte Forum-Feature</li>
             </ul>
             <p style={{ fontFamily: 'var(--sans)', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-soft)', marginTop: '8px' }}>
-              Daten, die du in deinem Profil, bei Terminen oder im Forum einträgst, sind öffentlich sichtbar — auch ohne Anmeldung. Forum-Beiträge können von dir als Autor jederzeit bearbeitet oder gelöscht werden.
+              Daten, die du in deinem Profil oder bei Terminen einträgst, sind öffentlich sichtbar — auch ohne Anmeldung. Solange das Forum aktiv war, konnten Forum-Beiträge von dir als Autor jederzeit bearbeitet oder gelöscht werden; da die Forum-Funktion derzeit deaktiviert ist, ist das über die Seite aktuell nicht möglich. Willst du einen alten Forum-Beitrag entfernen lassen, schreib uns einfach eine E-Mail.
             </p>
             <p style={{ fontFamily: 'var(--sans)', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-soft)', marginTop: '8px' }}>
               Wenn du das Kontaktformular verwendest, werden Name, E-Mail-Adresse und Nachricht in unserer Datenbank gespeichert (zur Speicherdauer siehe Abschnitt 4). Wenn du eine Schrauberhalle anlegst, werden Beschreibung, bis zu fünf Fotos und deine Schrauber-Skills gespeichert und sind für alle Mitglieder öffentlich sichtbar.
@@ -71,20 +74,22 @@ export default function DatenschutzPage() {
               Deine Daten werden ausschließlich für den Betrieb dieser Community-Plattform verwendet: Anmeldung, Profilverwaltung und Koordination von Ausfahrten. Eine Weitergabe an Dritte zu Werbezwecken findet nicht statt.
             </p>
             <p style={{ fontFamily: 'var(--sans)', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-soft)', marginTop: '8px' }}>
-              Deine E-Mail-Adresse wird außerdem verwendet, um dich über Community-Aktivitäten zu benachrichtigen, an denen du beteiligt bist: neue Kommentare auf deinen Terminen oder Fahrzeugen, Änderungen an Terminen für die du angemeldet bist, neue Teilnehmer an deinen Terminen sowie neue Privat-Nachrichten von anderen Mitgliedern. Wenn du den Newsletter abonnierst, erhältst du gelegentlich Community-Updates und Neuigkeiten von Zweitakthoden — nur mit deiner ausdrücklichen Einwilligung (Double-Opt-in).
+              Deine E-Mail-Adresse wird außerdem verwendet, um dich über Aktivitäten zu benachrichtigen, an denen du beteiligt bist: Änderungen an Terminen, für die du angemeldet bist, sowie neue Teilnehmer an deinen Terminen. Benachrichtigungen zu Kommentaren und Privat-Nachrichten sind derzeit ausgesetzt, da diese Funktionen seit September 2026 deaktiviert sind (siehe Abschnitt 2). Eine Neuanmeldung zum Newsletter ist aus demselben Grund derzeit nicht möglich; bereits bestehende Abonnements bleiben zu Nachweiszwecken erhalten, eine Abmeldung ist jederzeit möglich.
             </p>
             <p style={{ fontFamily: 'var(--sans)', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-soft)', marginTop: '12px' }}>
               Die Rechtsgrundlagen der jeweiligen Verarbeitungen im Überblick:
             </p>
             <ul style={{ fontFamily: 'var(--sans)', fontSize: '15px', lineHeight: 1.9, color: 'var(--ink-soft)', paddingLeft: '20px', marginTop: '8px' }}>
-              <li><strong>Profil, Fahrzeuge, Termine, Forum, Nachrichten, Kommentare, Likes:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung / Betrieb der Plattform)</li>
-              <li><strong>Benachrichtigungs-E-Mails (Kommentare, Teilnahmen, Nachrichten):</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung)</li>
-              <li><strong>Newsletter:</strong> Art. 6 Abs. 1 lit. a DSGVO (ausdrückliche Einwilligung via Double-Opt-in)</li>
+              <li><strong>Profil, Fahrzeuge, Termine:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung / Betrieb der Plattform)</li>
+              <li><strong>Forum, Nachrichten, Kommentare, Likes:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung) — für bereits bestehende Daten aus diesen seit September 2026 deaktivierten Funktionen gilt dieselbe Rechtsgrundlage fort</li>
+              <li><strong>Benachrichtigungs-E-Mails (Terminänderungen, Teilnahmen):</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung). Benachrichtigungen zu Kommentaren und Nachrichten sind derzeit ausgesetzt, da diese Funktionen deaktiviert sind.</li>
+              <li><strong>Newsletter:</strong> Art. 6 Abs. 1 lit. a DSGVO (ausdrückliche Einwilligung via Double-Opt-in). Die Neuanmeldung ist derzeit deaktiviert; bestehende Abonnements und die Abmeldemöglichkeit bleiben unberührt.</li>
               <li><strong>Eigenes Seitenaufruf-Tracking (page_views):</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse — Analyse und Verbesserung des Plattformbetriebs; kein Personenbezug)</li>
               <li><strong>Kontaktformular und Feedback-Widget:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse — Bearbeitung von Anfragen und Verbesserung der Plattform)</li>
               <li><strong>Interne Betreiber-Benachrichtigungen</strong> über neue Mitglieder, Termine, Fahrzeuge und Schrauberhallen: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse — zeitnahe Sichtung neuer Inhalte und Moderation)</li>
               <li><strong>Kartenanzeige, Geocoding und Profilbilder von Drittanbietern:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse — Darstellung der Plattform, siehe Abschnitt 5)</li>
               <li><strong>Standortabfrage über den Browser:</strong> Art. 6 Abs. 1 lit. a DSGVO (Einwilligung — erfolgt nur nach ausdrücklicher Freigabe im Browser)</li>
+              <li><strong>Poster-Generator (iTunes Search API, Testphase):</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse — Bereitstellung der Testfunktion, siehe Abschnitt 5)</li>
             </ul>
           </section>
 
@@ -135,7 +140,7 @@ export default function DatenschutzPage() {
 
             <h3 style={{ fontFamily: 'var(--sans)', fontSize: '14px', fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase', color: 'var(--ink)', marginBottom: '6px', marginTop: '16px' }}>Newsletter</h3>
             <p style={{ fontFamily: 'var(--sans)', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-soft)' }}>
-              Wenn du dich für unseren Newsletter anmeldest, speichern wir deine E-Mail-Adresse, den Zeitpunkt der Anmeldung sowie die IP-Adresse des Anmeldezeitpunkts (Double-Opt-in-Nachweis gemäß § 7 Abs. 2 Nr. 3 UWG). Die Anmeldung erfolgt über ein Double-Opt-in-Verfahren: du erhältst zunächst eine Bestätigungs-E-Mail und wirst erst nach Klick auf den Bestätigungs-Link in den Verteiler aufgenommen. Du kannst dich jederzeit über den Abmelde-Link in jeder Newsletter-Mail oder über deinen Account-Bereich (Einstellungen → Benachrichtigungen) abmelden. Nach der Abmeldung wird dein Status auf „abgemeldet" gesetzt; der Eintrag verbleibt zu Nachweiszwecken in der Datenbank.
+              Die Neuanmeldung zum Newsletter ist seit September 2026 deaktiviert. Bereits bestehende Abonnements bleiben unverändert bestehen: Wir speichern die E-Mail-Adresse, den Zeitpunkt der damaligen Anmeldung sowie die IP-Adresse des Anmeldezeitpunkts weiterhin als Double-Opt-in-Nachweis gemäß § 7 Abs. 2 Nr. 3 UWG. Du kannst dich jederzeit über den Abmelde-Link in einer früher erhaltenen Newsletter-Mail oder über deinen Account-Bereich (Einstellungen → Benachrichtigungen) abmelden — diese Abmelde-Funktion bleibt bewusst aktiv. Nach der Abmeldung wird dein Status auf „abgemeldet" gesetzt; der Eintrag verbleibt zu Nachweiszwecken in der Datenbank.
             </p>
 
             <h3 style={{ fontFamily: 'var(--sans)', fontSize: '14px', fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase', color: 'var(--ink)', marginBottom: '6px', marginTop: '16px' }}>E-Mail-Versand (SMTP)</h3>
@@ -146,12 +151,17 @@ export default function DatenschutzPage() {
               Über denselben SMTP-Server versenden wir auch <strong>interne Betreiber-Benachrichtigungen</strong> an unsere eigene Adresse info@zweitakthoden.de: bei einer neuen Registrierung (Anzeigename und E-Mail-Adresse des neuen Mitglieds), bei einem neuen Termin oder einem neuen Fahrzeug (E-Mail-Adresse des Erstellers) sowie bei einer neuen Schrauberhalle (Name, E-Mail-Adresse und angegebene Skills). Diese Mails dienen ausschließlich dazu, dass wir neue Inhalte zeitnah sichten können.
             </p>
             <p style={{ fontFamily: 'var(--sans)', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-soft)', marginTop: '8px' }}>
-              Benachrichtigungen zu Kommentaren, Termin-Beitritten und Termin-Änderungen gehen an die jeweils betroffenen Mitglieder — bei Terminen auch an alle angemeldeten Teilnehmer. Für diese Mails gibt es derzeit keine gesonderte Abmeldemöglichkeit in den Einstellungen; abschalten lässt sich bislang nur die Benachrichtigung über Forum-Antworten. Auf Wunsch nehmen wir dich manuell aus dem Versand — schreib uns dazu einfach eine E-Mail.
+              Benachrichtigungen zu Termin-Beitritten und Termin-Änderungen gehen an die jeweils betroffenen Mitglieder — bei Terminen auch an alle angemeldeten Teilnehmer. Benachrichtigungen zu Kommentaren sind seit September 2026 ausgesetzt, da die Kommentarfunktion deaktiviert ist. Für die weiterhin aktiven Mails gibt es derzeit keine gesonderte Abmeldemöglichkeit in den Einstellungen. Auf Wunsch nehmen wir dich manuell aus dem Versand — schreib uns dazu einfach eine E-Mail.
             </p>
 
             <h3 style={{ fontFamily: 'var(--sans)', fontSize: '14px', fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase', color: 'var(--ink)', marginBottom: '6px', marginTop: '16px' }}>Resend (Forum-Benachrichtigungen)</h3>
             <p style={{ fontFamily: 'var(--sans)', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-soft)' }}>
-              Für den Versand von Benachrichtigungs-E-Mails bei neuen Forum-Antworten nutzen wir Resend (Resend Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA). Bei einer neuen Antwort werden alle betroffenen Empfänger benachrichtigt: der Autor des Threads sowie alle Personen, die zuvor in diesem Thread geantwortet haben. Dabei werden die E-Mail-Adressen der Empfänger sowie eine Textvorschau der neuen Antwort (max. 200 Zeichen) an Resend übermittelt. Der Versand erfolgt über die dedizierte Absender-Adresse <code>noreply@send.zweitakthoden.de</code>. Die Übertragung in die USA erfolgt auf Grundlage von Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO). Du kannst diese Benachrichtigungen jederzeit in deinen Profil-Einstellungen (Einstellungen → Benachrichtigungen → Forum-Antworten) abbestellen. Weitere Informationen: <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-accessible)' }}>resend.com/legal/privacy-policy</a>
+              Für den Versand von Benachrichtigungs-E-Mails bei neuen Forum-Antworten nutzen wir Resend (Resend Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA). Da das Forum seit September 2026 deaktiviert ist (siehe Abschnitt 2), werden über Resend derzeit keine E-Mails versendet; die Anbindung bleibt für eine mögliche Reaktivierung bestehen. Solange das Forum aktiv war bzw. sobald es wieder aktiv ist, gilt: Bei einer neuen Antwort werden alle betroffenen Empfänger benachrichtigt — der Autor des Threads sowie alle Personen, die zuvor in diesem Thread geantwortet haben. Dabei werden die E-Mail-Adressen der Empfänger sowie eine Textvorschau der neuen Antwort (max. 200 Zeichen) an Resend übermittelt. Der Versand erfolgt über die dedizierte Absender-Adresse <code>noreply@send.zweitakthoden.de</code>. Die Übertragung in die USA erfolgt auf Grundlage von Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO). Diese Benachrichtigungen lassen sich jederzeit in den Profil-Einstellungen (Einstellungen → Benachrichtigungen → Forum-Antworten) abbestellen. Weitere Informationen: <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-accessible)' }}>resend.com/legal/privacy-policy</a>
+            </p>
+
+            <h3 style={{ fontFamily: 'var(--sans)', fontSize: '14px', fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase', color: 'var(--ink)', marginBottom: '6px', marginTop: '16px' }}>iTunes Search API / Apple (Poster-Generator, Testphase)</h3>
+            <p style={{ fontFamily: 'var(--sans)', fontSize: '15px', lineHeight: 1.7, color: 'var(--ink-soft)' }}>
+              Auf der Testseite <code>/music</code> kannst du Alben-Poster erstellen. Dafür sucht unser Server im Hintergrund über die iTunes Search API von Apple nach Interpreten, Alben und Titeln und lädt die Cover-Bilder über eine eigene Server-Route. Diese Anfragen laufen vollständig über unseren Server — deine IP-Adresse wird dabei nicht an Apple übertragen, und es werden keine personenbezogenen Daten wie Name oder E-Mail-Adresse übermittelt. Das fertige Poster wird ausschließlich in deinem Browser erzeugt (Canvas) und nicht bei uns gespeichert. Anbieter: Apple Inc., One Apple Park Way, Cupertino, CA 95014, USA. Die Seite ist bewusst als Test gekennzeichnet (nicht in der Navigation verlinkt, nicht in Suchmaschinen indexiert) und kann sich noch ändern. Weitere Informationen: <a href="https://www.apple.com/legal/privacy/de-ww/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-accessible)' }}>apple.com/legal/privacy</a>
             </p>
 
             <h3 style={{ fontFamily: 'var(--sans)', fontSize: '14px', fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase', color: 'var(--ink)', marginBottom: '6px', marginTop: '16px' }}>Kartendarstellung und Geocoding</h3>

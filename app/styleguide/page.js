@@ -73,6 +73,7 @@ const TECH = [
       { name: 'globals.css', desc: 'Haupt-Stylesheet: Design Tokens (:root), alle zh-/zd-Klassen, Nav, Hero, Forum, Messages, Onboarding, Newsletter, Feedback-Widget, Desktop Shell. Importiert Tailwind CSS v4.', url: null },
       { name: 'forum.css', desc: 'Eigenständiges Stylesheet für das Forum (app/forum/forum.css, 517 Zeilen): Post-Karten, Antwort-Threads, Vote-Buttons, Bild-Anhänge, Tag-Pills, Lade-Skeletons. Wird direkt in app/forum/layout.js importiert.', url: null },
       { name: 'schrauberhalle.css', desc: 'Drittes Stylesheet (app/schrauberhalle/schrauberhalle.css, 48 Zeilen): enthält ausschließlich die .skill-badge-Klasse und ihre Zustände. Wird in app/schrauberhalle/GarageGrid.js importiert.', url: null },
+      { name: 'music.css', desc: 'Viertes Stylesheet für den Poster-Generator (app/music/music.css): Layout von Suchformular, Vorschau-Canvas und Format-/Papier-Auswahl. Wird in app/music/PosterGenerator.js importiert.', url: null },
     ],
   },
   {
@@ -89,6 +90,16 @@ const TECH = [
       { name: 'Schema.org JSON-LD', desc: 'Organization-Schema auf der Startseite, Event-Schema auf allen Termindetailseiten — macht Rich Snippets in Google möglich', url: 'https://schema.org' },
       { name: 'Google Search Console', desc: 'Verifiziert via HTML-Datei in /public. Sitemap dort eingetragen für schnellere Indexierung.', url: null },
       { name: 'Keyword-Optimierung', desc: 'Page-spezifische Metadata (title, description, keywords) — Ziel-Keywords: Moped Forum, Mofa Community, Simson Treffen, Zweitakt schrauben Deutschland', url: null },
+    ],
+  },
+  {
+    cat: 'Poster-Generator (Testphase)',
+    items: [
+      { name: 'Poster-Generator', desc: 'TESTPHASE (robots: noindex, nicht in Nav/Footer/Sitemap verlinkt) — Unter /music können Alben-Poster aus Apple-Music-Daten gebaut werden: Interpret und Album suchen, Cover + Tracklist übernehmen, Papierfarbe und Format (A3, A4, 30×40, 18×24") wählen, als PNG oder PDF für den Druck exportieren. Rendering läuft komplett im Browser per Canvas, siehe app/music/PosterGenerator.js und app/music/poster.js.', url: null },
+      { name: 'iTunes Search API', desc: 'Liefert Interpreten-, Album- und Track-Treffer. Läuft ausschließlich über die eigene Route /api/itunes (Rate-Limit, schlanke Antwortform) — der Client hat keinen direkten Kontakt zu Apple-Servern.', url: 'https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/' },
+      { name: 'Artwork-Proxy', desc: '/api/artwork reicht Apple-Cover-Bilder serverseitig durch (max. 15 MB) — verhindert ein "getaintetes" Canvas beim PNG-Export und hält den Browser-Request auf gleicher Origin.', url: null },
+      { name: 'jsPDF', desc: 'Export des fertigen Posters als PDF direkt im Browser, ohne Server-Roundtrip.', url: 'https://github.com/parallax/jsPDF' },
+      { name: 'qrcode-generator', desc: 'Erzeugt den optionalen QR-Code auf dem Poster (z.&nbsp;B. Link zu Apple Music) — komplett offline im Browser, UTF-8-gepatcht für Umlaute in URLs.', url: null },
     ],
   },
   {
@@ -122,7 +133,7 @@ const TECH = [
   },
 ]
 
-const LAST_UPDATED = '09.08.2026'
+const LAST_UPDATED = '22.12.2026'
 
 const BASE_COLORS = [
   { name: '--ink',               desc: 'Text (dunkel)' },
